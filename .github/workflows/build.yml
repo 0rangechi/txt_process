@@ -1,0 +1,32 @@
+name: 打包TXT格式化工具EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装打包工具
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+
+      - name: 打包EXE
+        run: |
+          pyinstaller --onefile --windowed --name "TXT格式化工具" txt_formatter.py
+
+      - name: 上传成品
+        uses: actions/upload-artifact@v4
+        with:
+          name: TXT格式化工具
+          path: dist/
